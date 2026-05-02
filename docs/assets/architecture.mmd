@@ -1,0 +1,32 @@
+flowchart LR
+  User["用户 / 研究员"]
+  Frontend["React 前端"]
+  Upload["上传与解析 API"]
+  Analyze["情感分析 API"]
+  Feature["特征提取服务"]
+  Model["模型加载与预测服务"]
+  Records["分析记录服务"]
+  Reports["训练报告服务"]
+  Chat["DeepSeek 解读 API"]
+  ML["DEAP 训练模块"]
+  Storage["本地文件存储"]
+
+  User --> Frontend
+  Frontend --> Upload
+  Frontend --> Analyze
+  Frontend --> Records
+  Frontend --> Reports
+  Frontend --> Chat
+
+  Upload --> Storage
+  Analyze --> Feature
+  Feature --> Storage
+  Feature --> Model
+  Model --> Analyze
+
+  Records --> Storage
+  Reports --> Storage
+  Chat --> Analyze
+
+  ML --> Storage
+  ML --> Model
